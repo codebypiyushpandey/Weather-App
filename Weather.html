@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(50deg,#1e3c72,#2a5298);
+    }
+        .container{
+         transition: 4s;
+         width: 90%;   
+         max-width: 400px;
+         padding: 10px;  
+         color: white; 
+         border-radius: 10px;         
+         border: 2px solid rgba(255,255,255,.2);
+         box-shadow: 0 15px 35px rgba(0,0,0,.25);
+         backdrop-filter: blur(12px);
+         background-size: cover;
+         background-position: center;
+         background-repeat: no-repeat;
+        }
+        h2{
+        text-align: center; 
+        margin: 0px; 
+        font-size: 30px;           
+        }
+        .tagline{       
+            margin-top: 2px;    
+            font-size: 10px;
+            font-family:cursive ;  
+            text-align: center;
+        }
+         .date{
+            margin-top: 0px;    
+            font-size: 10px;
+            font-family:cursive ;  
+            text-align: center;
+         }
+        .city-name{    
+        margin-bottom: 0px;  
+        font-size: 25px; 
+        margin-top: 15px;
+        text-align: center; 
+        font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;    
+        }
+        .inp-btn{
+        text-align: center; 
+        margin-top: 20px; 
+        margin-left: 30px;
+        margin-right: 30px;
+        display: flex;        
+        }
+        .inp-btn input{
+         text-transform: capitalize;
+         font-size: 14px;
+         flex: 1;
+         padding: 4px;
+         border: none;
+         outline: none; 
+         border-radius: 0px;       
+        }
+        .search-btn{
+         width: 40px;
+         background: white;
+         padding: 4px;
+         border-top-right-radius: 20px;
+         border-bottom-right-radius: 20px;
+         border: none;
+         outline: none;
+        }
+        .location-btn{
+         border-top-left-radius: 20px;
+         border-bottom-left-radius: 20px;
+         border: none;
+         background-color: white;
+        }        
+      .temperature {     
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 15px;
+      }
+      .temperature h1{
+       margin: 0px;
+       font-size: 50px;      
+       }
+      .temperature p{
+      margin-top: 0px;
+      margin-bottom: 0px;
+      font-size: 15px;
+      font-family:cursive;
+      }
+      .second-container{
+        border: solid rgba(255, 255, 255, 0.824) 1px;
+       backdrop-filter: blur(2px);
+        color: #fcfcfc;
+        display: flex;
+       justify-content:space-around;
+       flex-wrap:wrap;
+       gap:30px;
+        font-size: 14px;
+        justify-content: center;          
+        border-radius: 15px;
+        margin: 4%;
+      }
+      .second-one,
+      .second-two,
+      .second-three,
+      .second-four{
+       display: flex;
+       flex-direction: column;
+       align-items: center;
+       margin-top: 15px;      
+      }
+       .second-container h4{
+        margin-top: 7px;
+        line-height: 1;
+      }
+      .second-container p{
+      margin-top: 0px;
+      margin-bottom: 0px;
+      font-size: 10px;
+      font-family: poppins;
+      }
+      .third-container{
+        justify-content: space-between;
+        
+        margin-top: 0px;
+        margin: 10px 10px;
+        display:flex;
+        gap:10px;
+        overflow-x:auto;
+        scrollbar-width:none;
+      }
+     .third-container::-webkit-scrollbar{
+      display:none;
+     }
+      .third-one{
+        transition: .3s;
+        text-align: center;  
+        backdrop-filter: blur(2px);     
+        border: solid white 1px;      
+        color: white;
+        border-radius: 10px;
+        font-family:Arial, Helvetica, sans-serif;
+        height: 90px;
+        width: 60px;
+        
+      }
+      .third-one:hover{
+      transform:translateY(-4px);
+      }
+       .third-one h4{
+        margin-top: 10px;
+        margin-bottom: 10px;
+        font-size: 20px;
+       }      
+      .degree{
+        font-size: 12px;
+        margin-top: 0px;
+      }
+      .week{
+        margin-top: 10px;
+        margin-bottom: 0px;
+        font-size: 10px;
+      }
+      .forecast-header{   
+     display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 15px 8px;
+}
+.forecast-header h4{
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+.forecast-header p{
+    margin: 0;
+    font-size: 13px;
+    color: rgba(255,255,255,.8);
+    cursor: pointer;
+    transition: .3s;
+}
+.forecast-header p:hover{
+    color: #fff;
+}
+
+
+   </style>
+  </head>
+ <body>
+       <div class="container" id="container">       
+       <h2>🌥️Weather App</h2>
+       <p class="tagline">Get real time-weather updates</p>
+       
+
+       <div class="inp-btn">
+       <img class="location-btn" id="locationBtn" src="location.webp" width="8%">
+       <input id="inputBtn" type="text" placeholder="Enter city name..." >
+       <button id="searchBtn"  class="search-btn">🔍</button>
+       </div>
+
+        <h2 id="cityName" class="city-name"></h2>
+        <p id="date" class="date"></p>
+
+        
+        <div class="temperature">
+        <h1 id="temperature"></h1>
+        <p id="weatherText"></p>
+        </div>
+
+        <div class="second-container">
+          <div class="second-one">
+            <p>Humidity</p>
+            <h4 id="humidity"></h4>
+          </div>
+
+          <div class="second-two">
+           <p>Wind Speed</p>
+           <h4 id="speed"></h4>
+          </div>
+
+        <div class="second-three">
+          <p>Air Pressure</p>
+          <h4 id="pressure"></h4>
+        </div>
+
+        <div class=" second-four">
+          <p>Visibility</p>
+          <h4 id="visibility"></h4>
+        </div>
+        </div>
+
+        <div class="forecast-header">
+        <h4>5 Day Forecast</h4>
+        <p>View All</p>
+        </div>
+
+        <div class="third-container" id="forecastContainer"></div>
+
+       </div>
+       <script>
+        const inputBtn = document.getElementById("inputBtn");
+        const searchBtn = document.getElementById("searchBtn");
+        const cityName = document.getElementById("cityName");
+        const date = document.getElementById("date");
+        const temperature = document.getElementById("temperature");
+        const weatherText = document.getElementById("weatherText");
+        const humidity = document.getElementById("humidity");
+        const speed = document.getElementById("speed");
+        const pressure = document.getElementById("pressure");
+        const visibility = document.getElementById("visibility");
+        const forecastContainer = document.getElementById("forecastContainer");
+        const container = document.querySelector(".container");
+        const locationBtn = document.getElementById("locationBtn");
+
+       locationBtn.addEventListener("click",function(){
+        navigator.geolocation.getCurrentPosition(function(myLocation){
+        const lat = myLocation.coords.latitude
+        const lon = myLocation.coords.longitude
+       currentLocation(lat,lon);
+        },
+       function(error){
+        alert("Location access denied!");
+       }
+      );
+       });
+       async function currentLocation(lat,lon){
+        const url = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric`;
+        const response = await fetch(url);
+        const data = await response.json()
+        getWeather(data.name);
+      }
+
+       searchBtn.addEventListener("click",function(){
+       const city = inputBtn.value.trim();
+       if (city === ""){
+        alert("Enter your city"); return;
+       }
+       getWeather(city);
+       inputBtn.value= "";
+       });
+       
+       inputBtn.addEventListener("keydown",function(e){
+        if (e.key ==="Enter"){
+         searchBtn.click(); 
+        }
+       });
+       const apiKey = "4df97e61aef5513000d9f91309654ec4";
+
+      //  current weather Block
+
+      async function getWeather(city){ 
+      const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+      try{
+      const response = await fetch(url);
+      
+      if (!response.ok){
+      throw new Error("City not found!");       
+      }
+      const data = await response.json();
+      console.log(data)
+    
+      cityName.innerText = data.name+", "+data.sys.country;
+      temperature.innerText = Math.round(data.main.temp) + "ºC";
+      weatherText.innerText = data.weather[0].main;
+      humidity.innerText = "💧"+data.main.humidity+"%";
+      speed.innerText = `ᯓᡣ ${(data.wind.speed * 3.6).toFixed(1)} km/h`;
+      pressure.innerText = data.main.pressure+" "+"hPa";
+      visibility.innerText = `👁 ${data.visibility / 1000} km`;
+
+     const weather = data.weather[0].main;
+     const iconCode = data.weather[0].icon;
+     const inNight = iconCode.includes("n");
+
+     if(weather === "Clouds" && inNight){
+      container.style.backgroundImage =
+      "url('cloudsNight.webp')";
+     }
+     else if(weather === "Clouds"){
+      container.style.backgroundImage =
+      "url('cloudsDay.jpg')";
+     }
+     else if(weather === "Clear" && inNight){
+      container.style.backgroundImage =
+      "url('clearNight.jpg')";
+     }
+     else if(weather === "Clear"){
+    container.style.backgroundImage =
+    "url('clearDay.jpg')";
+    }
+    else if(weather === "Rain" && inNight){
+      container.style.backgroundImage =
+      "url('rainNight.jpg')";
+     }
+    else if(weather === "Rain"){
+    container.style.backgroundImage =
+    "url('rain.jpg')"
+    }
+   else if(weather === "Drizzle"){
+    container.style.backgroundImage =
+    "url('rain.jpg')";
+   }
+   else if(weather === "Thunderstorm"){
+    container.style.backgroundImage =
+    "url('thunderstorm.jpg')";
+   }
+    else if(weather === "Snow"){
+    container.style.backgroundImage =
+    "url('snow.gif')";
+   }
+   else if(weather === "Mist"){
+    container.style.backgroundImage =
+    "url('mist.jpg')";
+}
+else if(weather === "Fog" && inNight){
+  container.style.backgroundImage =
+  "url('fogNight.jpg')";
+}
+else if(weather === "Fog"){
+    container.style.backgroundImage =
+    "url('fog.jpg')";
+}
+else if(weather === "Haze"){
+    container.style.backgroundImage =
+    "url('haze.webp')";
+}
+else if(weather === "Smoke"){
+    container.style.backgroundImage =
+    "url('smoke.jpg')";
+}
+else if(weather === "Dust"){
+    container.style.backgroundImage =
+    "url('dust.jpg')";
+}
+else{
+    container.style.backgroundImage =
+    "url('default.jpg')";
+}
+
+    await getForecast(city);  
+
+    } catch (error) {
+    alert(error.message);
+    }
+   }
+   getWeather("jalandhar");  
+   
+    function updateTime(){
+    const today = new Date();
+     date.innerText = today.toLocaleString("en-IN",{
+     weekday: "long",
+     day: "numeric",
+     month: "short",
+     hour: "numeric",
+     minute: "2-digit",
+     second:"2-digit",
+     });
+    }
+    updateTime();
+    setInterval(updateTime, 1000);
+     
+    //  Forecast block
+
+   async function getForecast(city){   
+    const forecastUrl =`https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=${apiKey}&units=metric`;
+
+   const response = await fetch(forecastUrl);
+   const data = await response.json();
+   
+   const forecastData = data.list.filter(function(item){
+   return item.dt_txt.includes("12:00:00");  
+   })
+   forecastContainer.innerHTML="";
+    
+   forecastData.forEach(function(day){
+    const weekDay = new Date(day.dt_txt)
+    .toLocaleDateString("en-IN",{
+      weekday: "long"
+      
+    })
+     forecastContainer.innerHTML += `
+    <div class="third-one">
+        <p class="week">${weekDay}</p>
+        <h4>${Math.round(day.main.temp)}°</h4>
+        <p class="degree">${day.weather[0].main}</p>
+    </div>
+   `;
+   });
+  }
+    </script>
+  </body>
+</html>
